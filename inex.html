@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192230">
+  <title>WESTENTHOR — Law Firm in Kyiv, Ukraine</title>
+  <meta name="description" content="Law Firm WESTENTHOR, based in Kyiv, Ukraine, offers a full range of consulting, legal and advisory services.">
+
+  <!-- Шрифт Lora (єдиний шрифт у макеті): Regular 400 / SemiBold 600 / Bold 700 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!--
+    ============================================================
+    ІНСТРУКЦІЯ ПО КАРТИНКАХ (папка images/ поруч із цим файлом)
+    Експортуйте їх із Figma (ПКМ на шарі → Export) і покладіть так:
+
+      images/hero-skyscrapers.jpg   — фон головного екрана («low-angle-view-skyscrapers 1»)
+      images/team-1.jpg             — фото команди №1 і №3 («607c4e30-…-2»)
+      images/team-2.jpg             — фото команди №2   («607c4e30-…-1»)
+      images/about-pic.jpg          — смуга з молотком судді («pic» у блоці About us)
+      images/clients/arm.png        — логотип клієнта 1 (маска «ardan-logo-rtna 1»)
+      images/clients/technegy.png   — логотип клієнта 2
+      images/clients/visusa.png     — логотип клієнта 3
+      images/clients/crisis24.png   — логотип клієнта 4
+
+    Логотипи клієнтів у макеті — це PNG-маски, які фарбуються кольором
+    через CSS (mask-image), тому експортуйте їх так, як вони лежать у Figma.
+    ============================================================
+  -->
+
+  <style>
+    /* ==========================================================
+       1. ДИЗАЙН-ТОКЕНИ (кольори та шрифт з Figma)
+       ========================================================== */
+    :root {
+      --white:   #fefefe;   /* main white */
+      --blue:    #263346;   /* main blue */
+      --bar:     #192230;   /* main blue header and footer */
+      --black:   #141515;   /* main black */
+      --blue-2:  #074676;   /* blue variant (плашки, банер) */
+      --cta:     #124266;   /* CTA погоджена (кнопки) */
+      --line:    #ecebf2;   /* лінії списків (десктоп) */
+      --line-m:  #c7cfdc;   /* blue 50: лінії списків (мобільна) */
+      --font:    'Lora', Georgia, 'Times New Roman', serif;
+
+      /* Вертикальні відступи між секціями:
+         десктоп 100px → мобільна 48px (плавно між ними) */
+      --gap:        clamp(48px, 6.94vw, 100px);
+      --gap-first:  clamp(49px, 6.94vw, 100px);
+      --gap-last:   clamp(86px, 6.94vw, 100px);
+
+      /* Відступ між заголовком секції та її вмістом */
+      --head-gap: 48px;
+    }
+
+    /* ==========================================================
+       2. БАЗОВІ СТИЛІ / RESET
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font);
+      font-size: 20px;
+      line-height: normal;
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    /* Видимий фокус для клавіатури */
+    :focus-visible { outline: 2px solid #6fa8dc; outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    /* Контейнер: макс. 1440px, бокові поля 48px (мобільна — 20px) */
+    .container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 48px; }
+
+    /* Прихований від екрана, але доступний для скрінрідерів */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ==========================================================
+       3. КНОПКИ (CTA)
+       Стани hover взяті з варіантів компонентів у Figma
+       ========================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 324px; max-width: 100%; height: 65px; padding: 8px;
+      border-radius: 10px;
+      font-weight: 700; font-size: 24px; line-height: normal; text-align: center;
+      white-space: nowrap;
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    /* Синя кнопка «Learn more»: default #124266 → hover #263346 */
+    .btn--primary { background: var(--cta); color: var(--white); }
+    .btn--primary:hover { background: var(--blue); }
+
+    /* Біла кнопка («Contact us», «Get in touch»): hover → фон #124266, білий текст */
+    .btn--light { background: var(--white); color: var(--black); }
+    .btn--light:hover { background: var(--cta); color: var(--white); }
+
+    /* Кнопка в головному екрані — більший текст і тінь */
+    .btn--hero { font-size: 32px; box-shadow: -5px 2px 30px #111720; }
+
+    /* ==========================================================
+       4. ЛОГОТИП (текстова версія)
+       У макеті логотип — векторна група. Тут він зібраний із
+       SVG-ромба та тексту. Для 1:1 замініть вміст .logo на <img>
+       з експортованим SVG.
+       ========================================================== */
+    .logo {
+      display: inline-flex; align-items: center; gap: .3em;
+      font-size: 36px;                 /* розмір логотипу керується одним значенням */
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .logo__mark { flex: none; width: 1.2em; height: 1.2em; }
+    .logo__text { display: flex; flex-direction: column; }
+    .logo__name { font-size: 1em; letter-spacing: .06em; line-height: 1.1; }
+    .logo__sub  { font-size: .28em; letter-spacing: .38em; line-height: 1.3; margin-top: .15em; }
+
+    /* ==========================================================
+       5. ШАПКА (header) + МЕНЮ
+       Десктоп: горизонтальне меню. ≤1199px: бургер на CSS
+       (прихований checkbox), без JavaScript.
+       ========================================================== */
+    .header { position: relative; z-index: 20; background: var(--bar); color: var(--white); }
+
+    .header__inner {
+      height: 114px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav__list { display: flex; align-items: center; gap: 56px; }
+
+    .nav__link,
+    .lang {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 122px; padding: 8px;
+      font-size: 24px; font-weight: 400; line-height: normal; color: var(--white);
+      border-bottom: 1px solid transparent;        /* hover: біла лінія знизу */
+      transition: border-color .2s ease;
+    }
+    .nav__link:hover, .lang:hover { border-bottom-color: var(--white); }
+
+    .lang svg { width: 24px; height: 24px; }
+
+    /* Перемикач мови (UA) — лише візуально; для роботи потрібен JS/бекенд */
+
+    /* Чекбокс-перемикач меню: ховаємо, але лишаємо доступним з клавіатури */
+    .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; }
+    .burger svg { width: 40px; height: 40px; }
+    .burger .icon-close { display: none; }
+    .nav-toggle:focus-visible ~ .header__inner .burger { outline: 2px solid #6fa8dc; outline-offset: 2px; }
+    .nav-toggle:checked ~ .header__inner .burger .icon-open  { display: none; }
+    .nav-toggle:checked ~ .header__inner .burger .icon-close { display: block; }
+
+    /* ==========================================================
+       6. ГОЛОВНИЙ ЕКРАН (hero)
+       ========================================================== */
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: clamp(733px, 70.5vw, 1015px);       /* 1015px на 1440, 733px на 390 */
+      padding: clamp(196px, 26.3vw, 379px) 20px 40px;  /* текст починається на 379px / 196px */
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; color: var(--white);
+      background: var(--bar);
+    }
+    /* Фонове фото віддзеркалене по горизонталі, як у макеті, + градієнтне затемнення */
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(241deg, rgba(25, 34, 48, .6) 6.18%, rgba(38, 51, 70, .6) 130.91%),
+        url("images/hero-skyscrapers.jpg") center / cover no-repeat;
+      transform: scaleX(-1);
+    }
+    .hero__title {
+      max-width: 665px;
+      font-size: clamp(54px, 9vw, 100px);              /* 100px десктоп, 54px мобільна */
+      font-weight: 400; line-height: normal;
+      margin-bottom: 48px;
+    }
+
+    /* ==========================================================
+       7. ЗАГАЛЬНІ БЛОКИ СЕКЦІЙ
+       ========================================================== */
+    .sections { padding-top: var(--gap-first); background: var(--white); }
+    .block + .block { margin-top: var(--gap); }
+
+    /* Заголовок секції: ромб-орнамент + H2 великими літерами */
+    .section-head {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      margin-bottom: var(--head-gap);
+      text-align: center; color: var(--blue);
+    }
+    .section-head__icon { width: 44px; height: auto; aspect-ratio: 44 / 45; }
+    .section-title {
+      font-size: clamp(24px, 3.33vw, 48px);            /* H2: 48px десктоп → 24px мобільна */
+      font-weight: 700; line-height: normal; text-transform: uppercase;
+    }
+
+    /* Декоративні крапки пагінації (видимі лише там, де блок гортається) */
+    .dots { display: none; justify-content: center; align-items: center; gap: 16px; margin-top: 24px; }
+    .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line-m); }
+    .dots span:first-child { width: 14px; height: 14px; background: var(--blue); }
+
+    /* ==========================================================
+       8. OUR EXPERTISE
+       ========================================================== */
+    .expertise { --head-gap: 38px; }
+
+    .expertise__cards {
+      display: grid;
+      grid-template-columns: 439fr 372fr 372fr;       /* пропорції колонок з макета */
+      column-gap: min(5.6vw, 80px);
+    }
+
+    .ecard { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+
+    .ecard__title {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 109px; padding: 8px;
+      background: var(--blue-2); color: var(--white);
+      border-radius: 10px;
+      font-size: clamp(20px, 1.67vw, 24px); font-weight: 700; line-height: normal; text-align: center;
+    }
+
+    .ecard__list li {
+      display: flex; align-items: center; gap: 24px;
+      min-height: 66px; padding: 0 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(20px, 1.67vw, 24px); line-height: normal; color: var(--black);
+    }
+    .ecard__list li:last-child { border-bottom: 0; }
+    /* Маркер списку 8×8 */
+    .ecard__list li::before {
+      content: ""; flex: none; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--blue);
+    }
+
+    .expertise__cta { display: flex; justify-content: center; margin-top: 48px; }
+
+    /* ==========================================================
+       9. ЦИФРИ (numbers)
+       ========================================================== */
+    .numbers__list {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      column-gap: min(6.94vw, 100px);
+    }
+    .num { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--blue); text-align: center; }
+    .num__icon { width: 89px; height: 89px; }
+    .num__body { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .num__value { font-size: 60px; font-weight: 700; line-height: normal; }
+    .num__label { font-size: 24px; font-weight: 400; line-height: normal; }
+
+    /* ==========================================================
+       10. СЛАЙДЕР-ОБГОРТКА (команда та клієнти)
+       Стрілки — декоративні (потрібен JS, щоб гортати)
+       ========================================================== */
+    .slider { display: flex; align-items: center; }
+
+    .slider__arrow {
+      display: none; flex: none; width: 30px; height: 30px;
+      place-items: center; color: var(--blue); border-radius: 50%;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .slider__arrow svg { width: 30px; height: 30px; }
+    /* hover-стан стрілки (Variant2 у Figma) — акцентний синій #124266 */
+    .slider__arrow:hover { background: var(--cta); color: var(--white); }
+
+    /* ==========================================================
+       11. OUR TEAM
+       ========================================================== */
+    .team { --head-gap: 48px; }
+    .team .slider { gap: clamp(24px, 5.5vw, 80px); }
+
+    .team__track { flex: 1; display: flex; justify-content: center; gap: clamp(24px, 5.3vw, 76px); min-width: 0; }
+
+    .person { flex: 1 1 0; max-width: 324px; min-width: 0; }
+    .person__photo {
+      width: 100%; aspect-ratio: 324 / 455; object-fit: cover; object-position: top center;
+      border-radius: 10px 10px 0 0; background: var(--line-m);
+    }
+    .person__caption {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 93px; padding: 8px;
+      background: var(--blue-2); color: var(--white);
+      border-radius: 0 0 10px 10px;
+      font-size: 24px; font-weight: 700; line-height: normal; text-align: center;
+    }
+
+    /* ==========================================================
+       12. ABOUT US
+       ========================================================== */
+    .about { --head-gap: 48px; }
+    .about__text { display: flex; flex-direction: column; align-items: center; }
+    .about__lead {
+      width: 100%; text-align: center;
+      font-size: 32px; font-weight: 400; line-height: normal; color: var(--black);
+    }
+    .about__lead strong { font-weight: 600; }
+    .about__btn { margin-top: 48px; }
+
+    /* Широка фото-смуга на всю ширину (фон — щоб відсутній файл не ламав верстку) */
+    .about__pic {
+      margin-top: 100px;
+      height: clamp(133px, 34vw, 490px);               /* 490px десктоп, 133px мобільна */
+      background: var(--blue) url("images/about-pic.jpg") center / cover no-repeat;
+    }
+
+    /* ==========================================================
+       13. OUR CLIENTS
+       ========================================================== */
+    .clients { --head-gap: 48px; padding-bottom: var(--gap-last); }
+    .clients .slider { gap: 0; }
+
+    .clients__track {
+      flex: 1; min-width: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(0px, 3.85vw, 55px);              /* на 1440 відстань між логотипами = 153px */
+    }
+
+    /* Логотипи — PNG-маски, залиті кольором (як у Figma) */
+    .client-logo { position: relative; flex: none; display: block; }
+    .client-logo span {
+      position: absolute; display: block; background: var(--blue);
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    }
+
+    .client-logo--1 { width: 206px; height: 47px; }
+    .client-logo--1 span {
+      inset: 0;
+      -webkit-mask: url("images/clients/arm.png") no-repeat 0 0 / 206px 47px;
+              mask: url("images/clients/arm.png") no-repeat 0 0 / 206px 47px;
+    }
+
+    .client-logo--2 { width: 213px; height: 35px; }
+    .client-logo--2 span {
+      inset: 0;
+      -webkit-mask: url("images/clients/technegy.png") no-repeat 0 0 / 213px 35px;
+              mask: url("images/clients/technegy.png") no-repeat 0 0 / 213px 35px;
+    }
+
+    /* Логотип 3 — двоколірний (синя й помаранчева частини) */
+    .client-logo--3 { width: 185px; height: 67px; }
+    .client-logo--3 span { top: 0; height: 70px;
+      -webkit-mask-image: url("images/clients/visusa.png"); mask-image: url("images/clients/visusa.png");
+      -webkit-mask-size: 185px 67px; mask-size: 185px 67px; }
+    .client-logo--3 .a { left: 0;     width: 116px; -webkit-mask-position: 0 0;      mask-position: 0 0; }
+    .client-logo--3 .b { left: 116px; width: 81px;  -webkit-mask-position: -116px 0; mask-position: -116px 0; background: #ee7020; }
+
+    /* Логотип 4 — двоколірний (синя основа й червона деталь) */
+    .client-logo--4 { width: 110px; height: 94px; }
+    .client-logo--4 span {
+      -webkit-mask-image: url("images/clients/crisis24.png"); mask-image: url("images/clients/crisis24.png");
+      -webkit-mask-size: 110px 94px; mask-size: 110px 94px;
+    }
+    .client-logo--4 .a { left: -5px; top: -11px; width: 115px; height: 115px; -webkit-mask-position: 5px 11px; mask-position: 5px 11px; }
+    .client-logo--4 .b { left: 72px; top: 39px;  width: 21px;  height: 16px;  -webkit-mask-position: -72px -39px; mask-position: -72px -39px; background: #da2619; }
+
+    /* ==========================================================
+       14. БАНЕР «Ready go forward?»
+       ========================================================== */
+    .banner { background: var(--blue-2); color: var(--white); }
+    .banner__inner {
+      min-height: 147px; padding-top: 24px; padding-bottom: 24px;
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+    }
+    .banner__text { font-size: clamp(20px, 4.17vw, 60px); font-weight: 400; line-height: normal; white-space: nowrap; }
+
+    /* ==========================================================
+       15. ПІДВАЛ (footer)
+       ========================================================== */
+    .footer { background: var(--bar); color: var(--white); padding: 48px 0 79px; }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 340px 205px 231px minmax(0, 1fr);  /* позиції колонок як у макеті */
+    }
+    .footer .logo { font-size: 30px; }
+
+    .footer__title { font-size: 24px; font-weight: 600; line-height: normal; margin-bottom: 24px; }
+    .footer__links { display: flex; flex-direction: column; gap: 20px; font-size: 20px; }
+    .footer__links a { width: fit-content; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+    .footer__links a:hover { border-bottom-color: var(--white); }
+
+    .contact-list { display: flex; flex-direction: column; gap: 24px; font-size: 20px; }
+    .contact-list li { display: flex; align-items: flex-start; gap: 20px; }
+    .contact-list svg { flex: none; width: 24px; height: 24px; }
+    .contact-list .pin { width: 30px; height: 30px; }
+    .contact-list a { border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+    .contact-list a:hover { border-bottom-color: var(--white); }
+
+    /* Соцмережі: 36×36, hover — синя плашка #263346 з білою іконкою */
+    .social { display: flex; gap: 48px; margin-top: 24px; }
+    .social a {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: grid; place-items: center; color: var(--white);
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .social a svg { width: 36px; height: 36px; }
+    .social a:hover { background: var(--blue); }
+    /* П'ята іконка — біла плашка з темним значком */
+    .social a.social--solid { background: var(--white); color: var(--bar); padding: 8px; }
+    .social a.social--solid svg { width: 20px; height: 20px; }
+    .social a.social--solid:hover { background: var(--blue); color: var(--white); }
+
+    .footer__copy { margin-top: 51px; text-align: center; font-size: 24px; font-weight: 400; line-height: normal; }
+
+    /* ==========================================================
+       16. АДАПТИВ
+       Брейкпоінти: ≤1199px (планшет), ≤1023px (слайдери),
+       ≤767px (мобільна версія з макета, ширина 390px)
+       ========================================================== */
+
+    /* ---- Широкий десктоп: показуємо стрілки слайдерів ---- */
+    @media (min-width: 1200px) {
+      .slider__arrow { display: grid; }
+    }
+
+    /* ---- ≤1199px: бургер-меню та компактна шапка ---- */
+    @media (max-width: 1199px) {
+      .header__inner { height: 64px; }
+      .logo { font-size: 12px; }
+
+      .burger { display: flex; }
+
+      /* Меню відкривається на всю висоту екрана під шапкою */
+      .nav {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        height: calc(100vh - 64px); height: calc(100dvh - 64px);
+        padding: 48px 48px; overflow-y: auto;
+        background: var(--bar);
+      }
+      .nav-toggle:checked ~ .header__inner .nav { display: block; }
+
+      .nav__list { flex-direction: column; align-items: stretch; gap: 18px; }
+      .nav__link, .lang { justify-content: flex-start; min-width: 0; width: 100%; }
+
+      /* Футер: двоколонкова сітка */
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 48px 24px; }
+      .footer__brand { grid-column: 1 / -1; }
+      .footer__contacts { grid-column: 1 / -1; }
+    }
+
+    /* ---- ≤1023px: списки гортаються по горизонталі (scroll-snap) ---- */
+    @media (max-width: 1023px) {
+      .expertise__cards {
+        display: flex; gap: 48px;
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      }
+      .expertise__cards::-webkit-scrollbar { display: none; }
+      .ecard { flex: 0 0 min(350px, 100%); scroll-snap-align: start; }
+      .ecard__title { min-height: 94px; font-size: 20px; }
+      .ecard__list li { font-size: 20px; border-bottom-color: var(--line-m); }
+
+      .dots { display: flex; }
+      .expertise__cta { margin-top: 30px; }
+
+      .numbers__list { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+
+      .team__track {
+        justify-content: flex-start; gap: 48px;
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      }
+      .team__track::-webkit-scrollbar { display: none; }
+      .person { flex: 0 0 min(350px, 100%); max-width: none; scroll-snap-align: start; }
+      .person__caption { min-height: 100px; }
+
+      .clients__track { flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0; }
+    }
+
+    /* ---- ≤767px: мобільна версія (макет 390px) ---- */
+    @media (max-width: 767px) {
+      :root { --head-gap: 24px; }
+
+      .container { padding: 0 20px; }
+      .nav { padding: 48px 20px; }
+
+      /* Кнопки: 350×44, текст 20px */
+      .btn { width: 350px; height: 44px; font-size: 20px; }
+      .btn--hero { font-size: 20px; }
+
+      .hero { padding-left: 20px; padding-right: 20px; }
+
+      .section-head__icon { width: 23px; }
+
+      .expertise { --head-gap: 48px; }
+      .expertise__cta { margin-top: 30px; }
+
+      /* Цифри: вертикальний список, іконка 40px + число й підпис в один рядок */
+      .numbers__list { grid-template-columns: 1fr; gap: 24px; }
+      .num { flex-direction: row; align-items: center; gap: 10px; text-align: left; }
+      .num__icon { width: 40px; height: 40px; }
+      .num__body { flex-direction: row; align-items: center; gap: 8px; }
+      .num__value, .num__label { font-size: 20px; }
+      .num__value { font-weight: 700; }
+
+      .team, .about, .clients { --head-gap: 24px; }
+
+      .about { margin-top: calc(var(--gap) + 20px); }   /* 68px між «Our team» і «About us» */
+      .about__lead { font-size: 20px; text-align: justify; }
+      .about__btn { margin-top: 24px; }
+      .about__pic { margin-top: 23px; }
+
+      /* Логотипи клієнтів — горизонтальна прокрутка */
+      .clients__track {
+        flex-wrap: nowrap; justify-content: flex-start; gap: 24px;
+        overflow-x: auto; scrollbar-width: none; padding: 0;
+      }
+      .clients__track::-webkit-scrollbar { display: none; }
+      .clients .dots { margin-top: 24px; }
+
+      /* Банер: 77px заввишки, кнопка 135×34 */
+      .banner__inner { min-height: 77px; padding-top: 0; padding-bottom: 0; gap: 39px; }
+      .banner__text { font-size: 20px; }
+      .banner__btn.btn { width: 135px; height: 34px; font-size: 20px; }
+
+      /* Підвал */
+      .footer { padding: 24px 0 50px; }
+      .footer__grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 24px; }
+      .footer__brand { flex: 0 0 100%; display: flex; justify-content: center; }
+      .footer .logo { font-size: 17px; }
+      .footer__links-col { flex: 0 1 auto; }
+      .footer__title { font-size: 20px; }
+      .footer__contacts { flex: 0 0 100%; }
+      .contact-list .pin { width: 30px; height: 30px; }
+      .social { gap: 40px; margin-top: 48px; }
+      .social a, .social a svg { width: 38px; height: 38px; }
+      .social a.social--solid svg { width: 18px; height: 20px; }
+      .footer__copy { margin-top: 48px; font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       SVG-СПРАЙТ: усі іконки в одному місці, далі підключаємо через <use>
+       ========================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Ромб-орнамент (над заголовками секцій і в логотипі) -->
+      <symbol id="i-ornament" viewBox="0 0 44 45">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M11 4h22l9 12-20 25L2 16z"/>
+          <path d="M2 16h40M11 4l6 12 5-12 5 12 6-12M17 16l5 25 5-25"/>
+        </g>
+      </symbol>
+
+      <!-- Стрілки -->
+      <symbol id="i-chev-left" viewBox="0 0 30 30"><path d="M19 7l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 30 30"><path d="M11 7l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+      <!-- Бургер / закрити -->
+      <symbol id="i-burger" viewBox="0 0 40 40"><path d="M8 13h24M8 20h24M8 27h24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 40 40"><path d="M12 12l16 16M28 12L12 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+
+      <!-- Контакти -->
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 30 30"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 27s8-8 8-14a8 8 0 1 0-16 0c0 6 8 14 8 14z"/><circle cx="15" cy="13" r="3"/></g></symbol>
+
+      <!-- Соцмережі -->
+      <symbol id="i-instagram" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="26" height="26" rx="8"/><circle cx="18" cy="18" r="6"/></g><circle cx="25.5" cy="10.5" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="26" height="26" rx="5"/><path d="M12 16v8M12 12v.01M17.5 24v-8M17.5 19.5c0-2.5 1.8-3.5 3.7-3.5 2.2 0 3.3 1.3 3.3 3.8V24"/></g></symbol>
+      <symbol id="i-facebook" viewBox="0 0 36 36"><path d="M20 32V19.5h4.2l.7-4.5H20v-2.8c0-1.3.6-2.2 2.3-2.2H25V6.2C24.4 6.1 23 6 21.600 6 18 6 16 8.100 16 11.800V15h-4v4.500h4V32z" fill="currentColor"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.500" y="8" width="29" height="20" rx="6"/></g><path d="M15 13.500l8 4.500-8 4.500z" fill="currentColor"/></symbol>
+      <symbol id="i-x" viewBox="0 0 18 20"><path d="M2 2l14 16M16 2L2 18" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+
+      <!-- Іконки блоку «Numbers» (спрощені контурні версії значків з макета) -->
+      <symbol id="i-clock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="20"/><path d="M32 36V24M32 36l8 6M26 8h12M32 8v8"/></g></symbol>
+      <symbol id="i-people" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="8"/><path d="M16 52c0-10 7-16 16-16s16 6 16 16"/><circle cx="12" cy="27" r="5"/><circle cx="52" cy="27" r="5"/><path d="M3 48c0-6 3-10 9-10M61 48c0-6-3-10-9-10"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/></g></symbol>
+      <symbol id="i-doc" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h22l12 12v38a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M38 6v12h12M22 30h20M22 38h20M22 46h12"/></g></symbol>
+    </defs>
+  </svg>
+
+
+  <!-- ==========================================================
+       ШАПКА
+       ========================================================== -->
+  <header class="header">
+    <!-- Прихований чекбокс керує відкриттям мобільного меню (без JS) -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+
+    <div class="header__inner container">
+      <a class="logo" href="#top" aria-label="WESTENTHOR — Law firm Ukraine, home">
+        <svg class="logo__mark" aria-hidden="true"><use href="#i-ornament"/></svg>
+        <span class="logo__text">
+          <span class="logo__name">Westenthor</span>
+          <span class="logo__sub">Law firm Ukraine</span>
+        </span>
+      </a>
+
+      <!-- Кнопка-бургер (label для чекбокса) -->
+      <label class="burger" for="nav-toggle" aria-hidden="true">
+        <svg class="icon-open"><use href="#i-burger"/></svg>
+        <svg class="icon-close"><use href="#i-close"/></svg>
+      </label>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">About us</a></li>
+          <li><a class="nav__link" href="#expertise">Expertise</a></li>
+          <!-- Insights — окрема сторінка в макеті; замініть href на реальну адресу -->
+          <li><a class="nav__link" href="insights.html">Insights</a></li>
+          <li><a class="nav__link" href="#contacts">Contacts</a></li>
+          <li>
+            <button class="lang" type="button" aria-label="Language: UA">
+              UA <svg aria-hidden="true"><use href="#i-chev-down"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ========================================================
+         ГОЛОВНИЙ ЕКРАН
+         ======================================================== -->
+    <section class="hero" id="top">
+      <h1 class="hero__title">General text<br>or slogan</h1>
+      <a class="btn btn--light btn--hero" href="#contacts">Contact&nbsp; us</a>
+    </section>
+
+
+    <div class="sections">
+
+      <!-- ======================================================
+           OUR EXPERTISE
+           ====================================================== -->
+      <section class="block expertise" id="expertise" aria-labelledby="expertise-title">
+        <div class="container">
+          <header class="section-head">
+            <svg class="section-head__icon" aria-hidden="true"><use href="#i-ornament"/></svg>
+            <h2 class="section-title" id="expertise-title">Our expertise</h2>
+          </header>
+
+          <!-- Десктоп: 3 колонки. ≤1023px: горизонтальний scroll-snap -->
+          <div class="expertise__cards">
+            <article class="ecard">
+              <h3 class="ecard__title">For Businesses<br>&amp;<br>Entrepreneur</h3>
+              <ul class="ecard__list">
+                <li>Company registration</li>
+                <li>Registration of NGO</li>
+                <li>Organization</li>
+                <li>Registration of Charitable</li>
+              </ul>
+            </article>
+
+            <article class="ecard">
+              <h3 class="ecard__title">For Individuals</h3>
+              <ul class="ecard__list">
+                <li>Registration Individual Entrepreneur</li>
+                <li>Real Estate Law</li>
+                <li>Work Permit</li>
+                <li>Permanent Residence</li>
+              </ul>
+            </article>
+
+            <article class="ecard">
+              <h3 class="ecard__title">For Organizations<br>&amp;<br>Non-Profits</h3>
+              <ul class="ecard__list">
+                <li>Registration Individual Entrepreneur</li>
+                <li>Real Estate Law</li>
+                <li>Work Permit</li>
+                <li>Permanent Residence</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Крапки пагінації (лише мобільна/планшет; декоративні) -->
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+          <div class="expertise__cta">
+            <a class="btn btn--primary" href="#expertise">Learn more</a>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================================================
+           NUMBERS
+           ====================================================== -->
+      <section class="block numbers" aria-label="Our numbers">
+        <div class="container">
+          <ul class="numbers__list">
+            <li class="num">
+              <svg class="num__icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <div class="num__body"><span class="num__value">15+</span><span class="num__label">Years of Experience</span></div>
+            </li>
+            <li class="num">
+              <svg class="num__icon" aria-hidden="true"><use href="#i-people"/></svg>
+              <div class="num__body"><span class="num__value">700+</span><span class="num__label">Clients</span></div>
+            </li>
+            <li class="num">
+              <svg class="num__icon" aria-hidden="true"><use href="#i-globe"/></svg>
+              <div class="num__body"><span class="num__value">20+</span><span class="num__label">Countries</span></div>
+            </li>
+            <li class="num">
+              <svg class="num__icon" aria-hidden="true"><use href="#i-doc"/></svg>
+              <div class="num__body"><span class="num__value">50+</span><span class="num__label">M&amp;A transactions</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+
+      <!-- ======================================================
+           OUR TEAM
+           ====================================================== -->
+      <section class="block team" id="team" aria-labelledby="team-title">
+        <div class="container">
+          <header class="section-head">
+            <svg class="section-head__icon" aria-hidden="true"><use href="#i-ornament"/></svg>
+            <h2 class="section-title" id="team-title">Our team</h2>
+          </header>
+
+          <div class="slider">
+            <!-- Стрілки лише для вигляду (десктоп ≥1200px); для гортання потрібен JS -->
+            <span class="slider__arrow" aria-hidden="true"><svg><use href="#i-chev-left"/></svg></span>
+
+            <ul class="team__track">
+              <li class="person">
+                <img class="person__photo" src="../images/607c4e30-7e66-463c-a907-fcde844ed7d5 2.png" alt="Anatoliy Thor, Managing partner" width="324" height="455" loading="lazy">
+                <p class="person__caption">Anatoliy Thor<br>Managing partner</p>
+              </li>
+              <li class="person">
+                <img class="person__photo" src="../images/thor.png" alt="Anatoliy Thor, Managing partner" width="324" height="455" loading="lazy">
+                <p class="person__caption">Anatoliy Thor<br>Managing partner</p>
+              </li>
+              <li class="person">
+                <img class="person__photo" src="../images/607c4e30-7e66-463c-a907-fcde844ed7d5 2.png" alt="Anatoliy Thor, Managing partner" width="324" height="455" loading="lazy">
+                <p class="person__caption">Anatoliy Thor<br>Managing partner</p>
+              </li>
+            </ul>
+
+            <span class="slider__arrow" aria-hidden="true"><svg><use href="#i-chev-right"/></svg></span>
+          </div>
+
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+
+      <!-- ======================================================
+           ABOUT US
+           ====================================================== -->
+      <section class="block about" id="about" aria-labelledby="about-title">
+        <div class="container about__text">
+          <header class="section-head">
+            <svg class="section-head__icon" aria-hidden="true"><use href="#i-ornament"/></svg>
+            <h2 class="section-title" id="about-title">About us</h2>
+          </header>
+
+          <p class="about__lead">
+            <strong>Law Firm «WESTENTHOR»</strong>, based in Kiev Ukraine, offers a full range of consulting, legal and advisory services. We provide legal services to companies, businesses, local governments, non-profits and individuals.
+          </p>
+
+          <a class="btn btn--primary about__btn" href="#about">Learn more</a>
+        </div>
+
+        <!-- Фото-смуга з молотком судді -->
+        <div class="about__pic" role="img" aria-label="Judge's gavel and scales of justice"></div>
+      </section>
+
+
+      <!-- ======================================================
+           OUR CLIENTS
+           ====================================================== -->
+      <section class="block clients" id="clients" aria-labelledby="clients-title">
+        <div class="container">
+          <header class="section-head">
+            <svg class="section-head__icon" aria-hidden="true"><use href="#i-ornament"/></svg>
+            <h2 class="section-title" id="clients-title">Our clients</h2>
+          </header>
+
+          <div class="slider">
+            <span class="slider__arrow" aria-hidden="true"><svg><use href="#i-chev-left"/></svg></span>
+
+            <ul class="clients__track">
+              <li class="client-logo client-logo--1" role="img" aria-label="ARM"><span></span></li>
+              <li class="client-logo client-logo--2" role="img" aria-label="Technegy"><span></span></li>
+              <li class="client-logo client-logo--3" role="img" aria-label="VISUSA"><span class="a"></span><span class="b"></span></li>
+              <li class="client-logo client-logo--4" role="img" aria-label="Crisis24"><span class="a"></span><span class="b"></span></li>
+            </ul>
+
+            <span class="slider__arrow" aria-hidden="true"><svg><use href="#i-chev-right"/></svg></span>
+          </div>
+
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+    </div><!-- /.sections -->
+
+
+    <!-- ========================================================
+         БАНЕР
+         ======================================================== -->
+    <section class="banner" aria-label="Call to action">
+      <div class="banner__inner container">
+        <p class="banner__text">Ready go forward?</p>
+        <a class="btn btn--light banner__btn" href="#contacts">Get in touch</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       ПІДВАЛ
+       ========================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Логотип -->
+        <div class="footer__brand">
+          <a class="logo" href="#top" aria-label="WESTENTHOR — Law firm Ukraine, to top">
+            <svg class="logo__mark" aria-hidden="true"><use href="#i-ornament"/></svg>
+            <span class="logo__text">
+              <span class="logo__name">Westenthor</span>
+              <span class="logo__sub">Law firm Ukraine</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Key links (сторінки-заглушки: підставте реальні адреси) -->
+        <nav class="footer__links-col" aria-label="Key links">
+          <h2 class="footer__title">Key links</h2>
+          <ul class="footer__links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Term of Use</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </nav>
+
+        <!-- Useful links -->
+        <nav class="footer__links-col" aria-label="Useful links">
+          <h2 class="footer__title">Useful links</h2>
+          <ul class="footer__links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#expertise">Expertize</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="#contacts">Contacts</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contacts + соцмережі -->
+        <div class="footer__contacts" id="contacts">
+          <h2 class="footer__title">Contacts</h2>
+
+          <ul class="contact-list">
+            <li>
+              <svg aria-hidden="true"><use href="#i-mail"/></svg>
+              <span>Email: <a href="mailto:info@westenthor.com">info@westenthor.com</a></span>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-phone"/></svg>
+              <span>Phone: <a href="tel:+380971771199">+38(097) 17-71-199</a></span>
+            </li>
+            <li>
+              <svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg>
+              <address style="font-style:normal">Adress: 02002, Kyiv, Ukraine, 2A Evghena Sverstiuka st., BC “LIVOBEREZHNIY”, office 505</address>
+            </li>
+          </ul>
+
+          <!-- Посилання на соцмережі — підставте реальні URL -->
+          <div class="social">
+            <a href="#" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+            <a href="#" class="social--solid" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="footer__copy">© WESTENTHOR 2023</p>
+    </div>
+  </footer>
+
+</body>
+</html>

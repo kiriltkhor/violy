@@ -1,0 +1,367 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header,
+section,
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+header {
+  display: flex;
+  flex-direction: column; 
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 25px;
+  padding-bottom: 25px;
+  gap: 20px;
+}
+
+.navigation {
+  display: flex;
+  gap: 35px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.navigation a {
+  color: #b3b3b3;
+  transition: color 0.3s;
+}
+
+.navigation a:hover {
+  color: #ffffff;
+}
+
+header nav:last-child {
+  display: flex;
+  gap: 12px;
+}
+
+header nav:last-child img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  gap: 40px;
+}
+
+.hero-text {
+  max-width: 540px;
+}
+
+.hero-text h4 {
+  font-size: 14px;
+  font-weight: 400;
+  color: #b3b3b3;
+  margin-bottom: 15px;
+}
+
+.hero-text h1 {
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.hero-text p {
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.hero-button {
+  background-color: #d62d65 
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 42px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hero > img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+.about {
+  position: relative;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.about h1 {
+  font-weight: 400;
+  line-height: 1.25;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.about-span {
+  color: #ffffff;
+}
+
+.about img {
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+.products {
+  padding-top: 60px;
+  padding-bottom: 100px;
+}
+
+.products > div:first-child {
+  margin-bottom: 40px;
+}
+
+.products h1 {
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.products-button {
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.products-button img {
+  width: 14px;
+  height: 14px;
+  border: none;
+}
+
+.products-list {
+  display: block; 
+  gap: 24px;
+}
+
+.product {
+  background-color: #141414;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.product > img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.product h3 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px !important;
+}
+
+.product p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 45px;
+}
+
+.product h4 {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.product .hero-button {
+  margin-top: 10px !important;
+  padding: 12px 0;
+}
+
+
+.contacts {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 80px;
+  padding-bottom: 100px;
+}
+
+.contacts > span {
+  max-width: 600px;
+  line-height: 1.2;
+  margin-bottom: 40px;
+  display: block;
+}
+
+.contacts > span::after {
+  content: "Let us help you";
+  display: block;
+  color: #ffffff;
+  font-size: 42px;
+  margin-top: 5px;
+}
+
+.contacts form {
+  display: flex;
+  align-items: center;
+  background-color: #141414;
+  border: 1px solid #2b2b2b;
+  border-radius: 30px;
+  padding: 6px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.contacts input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.contacts button {
+  background-color: #d62d65;
+  colour: #ffffff; 
+  border: none;
+  border-radius: 25px;
+  padding: 12px 32px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+footer {
+  display: block; 
+  padding-top: 60px;
+  padding-bottom: 60px;
+  border-top: 1px solid #1a1a1a;
+  background-color: #0d0d0d;
+  max-width: 100%;
+}
+
+footer > div {
+  max-width: 1200px;
+}
+
+footer p {
+  font-size: 14px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+footer nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+footer nav img {
+  width: 24px;
+  height: 24px;
+}
+
+
+
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 44px !important;
+  }
+
+  .about h1 {
+    font-size: 42px !important;
+  }
+
+  .about img {
+    display: none;
+  }
+
+  .products-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navigation {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-text h1 {
+    font-size: 32px !important;
+  }
+
+  .about {
+    padding: 50px 20px;
+  }
+
+  .about h1 {
+    font-size: 26px !important;
+  }
+
+  .contacts > span,
+  .contacts > span::after {
+    font-size: 30px !important;
+  }
+
+  .contacts form {
+    flex-direction: column;
+    border-radius: 16px;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .contacts input,
+  .contacts button {
+    width: 100% 
+  }
+

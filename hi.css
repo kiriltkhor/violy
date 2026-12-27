@@ -1,0 +1,18 @@
+p {
+    color: blue; background-color: beige;
+}
+h1 {
+    color: blue; background-color: beige;
+}
+h2 {
+    color: blue; background-color: beige;
+}
+#primary-btn {
+    color: white; background-color: blue;
+}
+#secondary-btn {
+    color: black; background-color: gray;
+}
+#danger-btn {
+    color: white; background-color: red;
+}
